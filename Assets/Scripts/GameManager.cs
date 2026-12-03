@@ -16,7 +16,8 @@ using UnityEngine.UI;
 /// behind a full-screen loading screen. Restarting does nothing in the menu.
 ///
 /// A small controls reminder (bottom-right corner) is shown in every scene.
-/// A level is marked as beaten for the current session when all its signal receivers and collectors are supplied.
+/// A level is marked as beaten when all its signal receivers and collectors are supplied. Progress is kept in
+/// memory only and is not saved: it resets when the game is closed.
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -35,7 +36,9 @@ public class GameManager : MonoBehaviour
     public const string MenuSceneName = "Menu";
 
     private const string MenuScenePath = "Assets/Scenes/" + MenuSceneName + ".unity";
-    private readonly HashSet<string> beatenLevels = new();
+
+    /// <summary>Beaten level scene paths. Kept in memory only: progress resets when the game is closed.</summary>
+    private readonly HashSet<string> beatenLevels = new HashSet<string>();
 
     public static GameManager Instance { get; private set; }
 
@@ -53,7 +56,7 @@ public class GameManager : MonoBehaviour
             && beatenLevels.Contains(scenePath);
     }
 
-    /// <summary>Sets the current session's completion state for a level scene.</summary>
+    /// <summary>Sets the completion state for a level scene (in memory, for this game session only).</summary>
     public void SetLevelBeaten(string scenePath, bool beaten)
     {
         if (string.IsNullOrEmpty(scenePath) || scenePath == MenuScenePath)
@@ -65,7 +68,7 @@ public class GameManager : MonoBehaviour
             beatenLevels.Remove(scenePath);
     }
 
-    /// <summary>Marks the active level as beaten for the current game session.</summary>
+    /// <summary>Marks the active level as beaten for the rest of this game session.</summary>
     public void MarkCurrentLevelBeaten()
     {
         Scene active = SceneManager.GetActiveScene();

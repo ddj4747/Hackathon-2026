@@ -33,5 +33,5 @@
 - New level plate: drag `LevelPlate.prefab` into a scene with `MapGrid` and `Player`, set `Level Number`, assign `Scene Asset`, and add that scene to the build's scene list.
 - Unity preview-scene checks verified the plate assignments, cable sprites, completion-based unlocking and cable state changes. Selection through player input has not been tested in Play mode.
 - Unity CLI scene checks verified all ten plate labels and cells, existing assignments and prerequisites, and valid cable sprite references.
-- Unity MCP Play-mode check: with `Level-1` saved as beaten, plate 0 reports beaten, plate 1 is unlocked and `Cable 0 to 1` is powered.
-- Unity CLI Play-mode checks verified that supplying both receivers in the level on plate 4 saves its completion and unlocks plates 5 and 6, while supplying only one does not. The test restored the existing saved completion state. Plate 6's scene loaded with an active player and exit; selection through player input was not tested.
+- Unity MCP Play-mode check: with `Level-1` marked as beaten, plate 0 reports beaten, plate 1 is unlocked and `Cable 0 to 1` is powered.
+- An earlier Unity CLI Play-mode check (before progress became session-only) verified that supplying both receivers in the level on plate 4 marks its completion and unlocks plates 5 and 6, while supplying only one does not. Plate 6's scene loaded with an active player and exit; selection through player input was not tested.
